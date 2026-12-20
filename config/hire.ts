@@ -1,5 +1,4 @@
 import { EXPERIENCE_ROLES } from "@/config/experience";
-import { SCREEN_MOCKUPS } from "@/config/home";
 import {
   resolveTech,
   SITE_PATHS,
@@ -23,7 +22,7 @@ export const HIRE_PAGE = {
     "An honest guide to hiring a software developer in Belize. Time zones, language, how contracts work, and what the talent pool actually looks like. Written by a full stack engineer based in Cayo.",
   lead: `I'm ${USER.fullName}, a full stack engineer based in ${USER.addressRegion}, Belize. I build MVPs and ship production software for founders and small teams.`,
   subLead:
-    "If you're weighing Belize as a place to hire, this is the guide I wish existed, including the parts that argue against me.",
+    "If you're thinking about hiring in Belize, here's what I'd want to know, including the reasons not to.",
 } as const;
 
 /**
@@ -33,13 +32,14 @@ export const HIRE_PAGE = {
 const BUILDSHIP = EXPERIENCE_ROLES.find((role) => role.id === "buildship")!;
 
 export const HIRE_PROOF = {
-  heading: "Proof, not just claims",
+  heading: "What I've shipped",
   lead: "I spent two years at BuildShip helping founders get from an idea to a working backend, and I ship my own products on the side.",
-  payoutImage: SCREEN_MOCKUPS.proof,
-  payoutAlt: SCREEN_MOCKUPS.proofAlt,
+  payoutImage: "/projects/first-payout-notification.webp",
+  payoutAlt:
+    "iPhone notification: Screen Mockups, your payout of USD 127.79 has been initiated",
   payoutCaption: "First payout from a product I built alone.",
   closing:
-    "That notification is from Screen Mockups, the first thing I built solo that a stranger paid for. It's the shortest version of what I do: take an idea to something people will actually pay for.",
+    "That notification is from Screen Mockups, the first app I built by myself that a stranger paid for.",
   companyLogo: BUILDSHIP.mark.kind === "logo" ? BUILDSHIP.mark.src : "",
   companyName: BUILDSHIP.company,
 } as const;
@@ -49,22 +49,22 @@ export const WHY_BELIZE = [
   {
     id: "timezone",
     title: "One clock, all year",
-    body: "Belize sits at UTC-6 and does not observe daylight saving time. From roughly November to March that's identical to US Central. The rest of the year it lines up with US Mountain and sits an hour behind Central. Your overlap never disappears. The shift happens on your calendar, not mine.",
+    body: "Belize sits at UTC-6 and does not observe daylight saving time. From roughly November to March that's identical to US Central. The rest of the year it lines up with US Mountain and sits an hour behind Central. Either way, your workday and mine overlap.",
   },
   {
     id: "language",
     title: "English is the official language",
-    body: "Belize is the only country in Central America where English is the official language. Not English as a second language, not a bilingual policy. It's the language of school, government, and business. Nothing gets lost on standups, specs, or code review.",
+    body: "Belize is the only country in Central America where English is the official language. It's what schools, the government, and businesses run on, so standups, specs, and code review all happen in plain English.",
   },
   {
     id: "overlap",
     title: "Real overlap with US teams",
-    body: "A normal Belize workday covers a normal US workday. No 5am standups, no working around a team you never actually meet, no waiting a full cycle for an answer. If you've hired across ten time zones before, this is the difference you already felt.",
+    body: "A normal workday here covers a normal US workday. Nobody's up at 5am for standup, and you don't wait until tomorrow for an answer.",
   },
   {
     id: "cost",
     title: "Below US rates, in a currency that doesn't move",
-    body: "Cost of living here is a fraction of a US metro, and rates reflect that. You're not paying a US senior salary for senior work, and you're not in a marketplace where the lowest bid sets both the price and the quality. The Belize dollar has also been pegged to the US dollar at two to one since 1976, so a number agreed here doesn't drift with the exchange rate the way one from Mexico City or Buenos Aires can.",
+    body: "Cost of living here is a fraction of a US metro, and rates reflect that. You get senior work without paying a US senior salary, and without picking the lowest bid off a marketplace. The Belize dollar has also been pegged to the US dollar at two to one since 1976, so a number agreed here doesn't drift with the exchange rate the way one from Mexico City or Buenos Aires can.",
   },
 ] as const;
 
@@ -112,17 +112,17 @@ export const OTHER_OPTIONS = {
  * line on the page. Burying it in a list wasted it.
  */
 export const HONEST_CAVEAT = {
-  heading: "The honest caveat",
-  body: "Belize is a country of roughly 400,000 people. The developer pool is small, and anyone telling you there's a deep bench of specialists in any given niche is selling you something. Depth is the real limitation here. The time zone, the language, and the rates are not.",
+  heading: "The catch",
+  body: "Belize is a country of roughly 400,000 people. The developer pool is small. If you need several specialists in one niche, you'll have a hard time finding them here, whatever the directory sites say.",
 } as const;
 
 export const HIRE_CTA = {
   heading: "Working together",
-  body: "The work I take on is usually one of two shapes. Taking an idea to a launched MVP, or joining a small team to ship a product that's stuck. Web and mobile, front to back.",
+  body: "Most of my work is one of two things: taking an idea to a launched MVP, or joining a small team whose product is stuck. Web and mobile, frontend and backend.",
   stackNote:
     "Most of what I build runs on this stack, and I've shipped iOS in Swift and SwiftUI too:",
   scopeNote:
-    "Fastest way to find out if it's a fit is a short call. Bring the problem, not a spec.",
+    "The quickest way to see if we're a fit is a short call. You don't need a spec ready. Writing it is part of my job.",
 } as const;
 
 /**

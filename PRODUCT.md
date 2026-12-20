@@ -19,9 +19,9 @@ Software engineer from Belize who builds products people use every day.
 ## Conversion & proof
 
 - Primary CTA: **Email me**. Secondary: **Résumé** (PDF). Soft path: GitHub, X, YouTube, LinkedIn.
-- The line a visitor remembers after 10 seconds: Luis built esigna solo, and it has $500+ in revenue and daily users.
+- The line a visitor remembers after 10 seconds: Luis built esigna solo, and it has $1,000+ in revenue and daily users.
 - Belief ladder: who he is → esigna proof → fluent in the agentic era (daily Claude Code / Codex workflow, AI shipped in products) → most recent role (BuildShip) → GitHub activity → stack.
-- Proof on hand: esigna ($500+ gross revenue, used daily, also a ChatGPT app); Screen Mockups mentioned briefly as the retired product that earned his first internet dollar; only the BuildShip role on the homepage, with the full history on `/experience`; résumé PDF.
+- Proof on hand: esigna ($1,000+ gross revenue, used daily, also a ChatGPT app); Screen Mockups mentioned briefly as the retired product that earned his first internet dollar; only the BuildShip role on the homepage, with the full history on `/experience`; résumé PDF.
 - No pricing, quote, or web-design CTAs anywhere on the site. The one booking CTA is "Book a call" on `/hire-a-software-developer-in-belize`, for hiring Luis himself (contract or full-time).
 
 ## Brand Personality

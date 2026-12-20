@@ -8,34 +8,45 @@ import { resolveTech, type TechStackItem } from "@/config/site";
  */
 
 export const HOME_INTRO = {
-  hook: "I build products people use every day.",
-  openTo: "Open to full-time roles, contract work, and building with founders.",
+  hook: "I build products, and AI agents write most of the code.",
+  openTo: "Open to full-time roles, contract work, or building something with a founder.",
 } as const;
 
 export const ESIGNA = {
   name: "esigna",
   url: "https://esigna.app/?ref=luisrodge.com",
   icon: "/projects/esigna-icon.png",
-  screenshot: "/projects/esigna.webp",
+  screenshot: "/projects/esigna-editor.webp",
+  screenshotWidth: 1976,
+  screenshotHeight: 1073,
   screenshotAlt:
-    "esigna homepage: a professional email signature, made in minutes",
-  revenue: "$500+",
+    "The esigna editor: details on the left, a signature with a round LR seal in the middle, and size, font and colour settings on the right",
+  revenue: "$1,000+",
   revenueLabel: "in gross revenue",
-  usage: "Used every day",
+  // First commit 2026-06-13. Same slot and format as a role's dates.
+  dates: "2026–now",
+  usage: "used every day",
   description:
-    "Email signatures made in minutes. Pick a template, add a headshot, paste it into Gmail, Outlook or Apple Mail. Also runs inside ChatGPT. Designed, built and grown solo.",
-} as const;
-
-/** Brief mention only: the product is retired, but the first dollar matters. */
-export const SCREEN_MOCKUPS = {
-  name: "Screen Mockups",
-  badge: "First internet dollar",
-  repo: "https://github.com/rodgetech/ai-screen-mockups-app",
-  proof: "/projects/first-payout-notification.webp",
-  proofAlt:
-    "iPhone notification: Screen Mockups, your payout of USD 127.79 has been initiated",
-  description:
-    "The first thing I built alone that a stranger paid for. Retired now, but it's where this started, and the app is open source.",
+    "Pick a template, fill in your details, and paste the signature into Gmail, Outlook, or Apple Mail. Works inside ChatGPT too. I built it and run it by myself.",
+  /**
+   * Mirrors the "used by" row on esigna's landing page (src/components/marketing/v2/used-by.tsx).
+   * Counted from saved signatures with an email or website at that company: 982 on 2026-10-29,
+   * kept as a floor. Say "used by people at", never "trusted by": one person isn't the company choosing it.
+   * `aspect` is each SVG's viewBox; `height` (px) balances the marks by eye.
+   */
+  usedBy: {
+    count: "900+",
+    companies: [
+      { name: "AstraZeneca", file: "astrazeneca", aspect: 295.69 / 39.8, height: 14 },
+      { name: "SAP", file: "sap", aspect: 24 / 11.87, height: 18 },
+      { name: "Allianz", file: "allianz", aspect: 399.76 / 99.15, height: 17 },
+      { name: "AXA", file: "axa", aspect: 1, height: 24 },
+      { name: "CANAL+", file: "canal", aspect: 285.03 / 52.14, height: 14 },
+      { name: "Québecor", file: "quebecor", aspect: 381 / 125.31, height: 23 },
+      { name: "Orange", file: "orange", aspect: 1, height: 24 },
+      { name: "Air Algérie", file: "air-algerie", aspect: 269.87 / 48, height: 16 },
+    ],
+  },
 } as const;
 
 export type TechGroup = { label: string; tech: TechStackItem[] };
@@ -46,18 +57,18 @@ export type TechGroup = { label: string; tech: TechStackItem[] };
  */
 export const AI_SECTION = {
   // esigna's commit count is from its git history (1,348 on 2026-11-22). Keep it a floor ("1,300+") so it never overstates.
-  intro: "I haven't written code by hand in months. I decide what to build, write the spec, and Claude Code and Codex write and review it, side by side. That's how esigna, built solo, has 1,300+ commits since June.",
+  intro: "I haven't written code by hand in months. I figure out what to build and write the spec, then Claude Code and Codex do the coding and the code review. esigna has 1,300+ commits since June, and I'm the only person working on it.",
   workflow: { label: "Workflow", tech: resolveTech("Claude Code", "Codex", "herdr") },
   split: [
-    { label: "Agents handle", items: ["Writing the code", "Code review", "Tests", "Refactors", "Customer research"] },
-    { label: "I handle", items: ["What to build", "The spec", "What ships"] },
+    { label: "Agents do", items: ["Writing code", "Code review", "Tests", "Refactors", "Customer research"] },
+    { label: "I do", items: ["What to build", "The spec", "What ships"] },
   ],
   shipped: {
     label: "Shipped in esigna",
     items: [
-      { title: "ChatGPT app", body: "An MCP server with 13 tools, so people create and edit their signature without leaving the chat." },
-      { title: "Agent evals", body: "A harness that gives a model the same tools ChatGPT gets and scores the designs it makes." },
-      { title: "Signature import", body: "Paste an existing signature and a model reads it into structured, editable fields." },
+      { title: "ChatGPT app", body: "An MCP server with 13 tools. People can make and edit their signature right in ChatGPT." },
+      { title: "Agent evals", body: "A test harness that gives a model the same tools ChatGPT gets, then grades the signatures it designs." },
+      { title: "Signature import", body: "Paste in your current signature and a model turns it into fields you can edit." },
     ],
   },
   builtWith: { label: "Built with", tech: resolveTech("MCP & ChatGPT Apps", "AI SDK", "OpenAI API") },
@@ -73,11 +84,10 @@ export const STACK_GROUPS: TechGroup[] = [
   },
 ];
 
-/** The aside under the Stack rows: sarcastic, but literally true. */
+/** The aside under the Stack rows. Plain on purpose: say it like a person would. */
 export const STACK_ASIDE = {
-  summary: "Not that it even matters anymore",
+  summary: "Not that it matters much anymore",
   body: [
-    "Agents write the code now, so this list is what I reach for out of habit, not what I'm tied to. Say \"use Postgres\" or \"actually, make it Convex\" and that's what gets built.",
-    "Tell me your stack and I'll ship in it. My real stack is a clear spec, decent taste, and a lot of tokens.",
+    "Agents write most of my code now, so I'm not attached to any of this. It's just what I pick when nobody else has an opinion. If your team uses something else, I'll work in that.",
   ],
 } as const;
