@@ -259,11 +259,8 @@
   --input: #e5e5e5;
   --ring: #a1a1a1;
   --radius: 0.625rem;
-  --live: #35c26d;
   --surface-shadow: 0 0 0 1px #0000000f, 0 1px 2px -1px #0000000f,
     0 2px 4px 0 #0000000a;
-  --surface-shadow-hover: 0 0 0 1px #00000014, 0 1px 2px -1px #00000014,
-    0 2px 4px 0 #0000000f;
   font-family: var(--font-geist), "Geist", ui-sans-serif, system-ui, sans-serif;
   font-size: 1rem;
   line-height: 1.5;
@@ -289,9 +286,7 @@
   --border: #ffffff1a;
   --input: #ffffff26;
   --ring: #737373;
-  --live: #47cf79;
   --surface-shadow: 0 0 0 1px #ffffff14;
-  --surface-shadow-hover: 0 0 0 1px #ffffff21;
 }
 
 .home ::selection {
@@ -315,11 +310,6 @@ body:has(.home) {
   .home .shadow-border {
     box-shadow: var(--surface-shadow);
   }
-  .home .shadow-border-hover,
-  .home .hover-lift:hover,
-  .home .hover-lift:has(:focus-visible) {
-    box-shadow: var(--surface-shadow-hover);
-  }
 
   .home .bg-dots {
     background-image: radial-gradient(
@@ -336,26 +326,8 @@ body:has(.home) {
     animation-delay: calc(var(--stagger, 0) * 80ms);
   }
 
-  .home .live-dot {
-    position: relative;
-    display: inline-block;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 9999px;
-    background: var(--live);
-  }
-  .home .live-dot::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: var(--live);
-    animation: home-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .home .animate-enter,
-    .home .live-dot::after {
+    .home .animate-enter {
       animation: none;
     }
   }
@@ -369,10 +341,3 @@ body:has(.home) {
   }
 }
 
-@keyframes home-ping {
-  75%,
-  100% {
-    transform: scale(2.2);
-    opacity: 0;
-  }
-}

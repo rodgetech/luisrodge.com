@@ -11,14 +11,12 @@ colors:
   muted-foreground: "#737373"
   border: "#e5e5e5"
   ring: "#a1a1a1"
-  live: "#35c26d"
   dark-background: "#0a0a0a"
   dark-foreground: "#fafafa"
   dark-card: "#171717"
   dark-muted: "#262626"
   dark-muted-foreground: "#a1a1a1"
   dark-border: "#ffffff1a"
-  dark-live: "#47cf79"
 typography:
   family: "Geist, ui-sans-serif, system-ui, sans-serif"
   page-title: { fontSize: "1.875rem", fontWeight: 600, letterSpacing: "-0.025em" }
@@ -61,7 +59,7 @@ Tokens live in `app/globals.css` under `.home`, which sits on `<body>`, so every
 
 ### Homepage order
 
-1. **Things I've built.** esigna is the only raised card on the page: icon, name, "Used every day" live badge, the $500+ revenue figure (the largest number in the column), description, and a screenshot on the right (hidden on mobile). Screen Mockups sits under it, flat: the real payout-notification crop, name, "First internet dollar" badge, one sentence, and a link to its open-source repo.
+1. **Things I've built.** esigna as one flat entry in the Role item format: app icon, linked name, "2026–now" where a role's dates go, "$1,000+ in gross revenue, used every day" as the subtitle, then the description, then a screenshot of the esigna editor at the full width of the entry (`rounded-xl`, surface ring, shown on every size). Below it: "Used by people at 900+ companies, including" over one line of company logos (one ink each, CSS masks in `muted-foreground`). The logos and count mirror esigna's own landing page and say "used by people at", never "trusted by".
 2. **Building with AI.** One foreground sentence, then labeled rows: Workflow (Claude Code, Codex, herdr chips), Agents handle / I handle (outlined text tags), Shipped in esigna (three bold-lead lines, each verified against the esigna code), Built with (chips).
 3. **Experience.** BuildShip only, rendered by the same `RoleItem` as `/experience`, with "Full experience" linking there.
 4. **GitHub.** A flat contribution heatmap read from the public profile and revalidated daily. Grayscale levels from `muted` to `foreground/90`, fluid square cells, scrolls from the newest week below 40rem, and hides itself if GitHub is unreachable.
@@ -83,10 +81,10 @@ Tokens live in `app/globals.css` under `.home`, which sits on `<body>`, so every
 
 ## Rules
 
-- **One raised surface per page.** Cards are for the thing that matters most; everything else is flat under a section header.
+- **At most one raised surface per page.** The homepage has none: every section is flat under a section header, and products use the same entry format as roles.
 - **Say it once.** Identity lives in the identity column; the main column never repeats it.
 - **Every number is literally true.** Revenue, usage and counts are hand-maintained in `config/home.ts`.
-- **Green means live.** `--live` is the only accent hue, used for the pulsing "live" dot.
+- **No accent hue.** The palette is pure neutrals; status is said in words, never with a colored dot.
 - **Focus is always visible:** 3px `ring` at full opacity on every interactive element (`FOCUS` in `components/site/styles.ts`).
 - **Measure:** prose and bullets cap at 60–65ch; bullet copy is never larger than the featured card's copy.
-- **Motion:** one entrance (`animate-enter`, staggered) on the identity column and first section, the live-dot ping, and the FAQ disclosure. All disabled under `prefers-reduced-motion`.
+- **Motion:** one entrance (`animate-enter`, staggered) on the identity column and first section, and the FAQ disclosure. All disabled under `prefers-reduced-motion`.

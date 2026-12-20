@@ -42,7 +42,7 @@ const base = Buffer.from(`
     </text>
     <rect x="64" y="404" width="268" height="44" rx="22" fill="#f5f5f5"/>
     <circle cx="88" cy="426" r="6" fill="#35c26d"/>
-    <text x="104" y="433" fill="${INK}" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="500">esigna · $500+ revenue</text>
+    <text x="104" y="433" fill="${INK}" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="500">esigna · $1,000+ revenue</text>
     <text x="64" y="566" fill="${INK}" font-family="Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="600">luisrodge.com</text>
     <rect x="620" y="96" width="532" height="438" rx="20" fill="#fff" stroke="#00000014" stroke-width="2"/>
   </svg>
